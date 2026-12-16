@@ -1,0 +1,20 @@
+CREATE TABLE employees_demo (
+    employee_id INTEGER PRIMARY KEY,
+    employee_name TEXT,
+    department TEXT
+);
+
+WITH RECURSIVE numbers(n) AS (
+    SELECT 1
+    UNION ALL
+    SELECT n + 1 FROM numbers WHERE n < 1000
+)
+INSERT INTO employees_demo
+SELECT
+    n,
+    'Student ' || n,
+    CASE
+        WHEN n % 2 = 0 THEN 'CSE'
+        ELSE 'ECE'
+    END
+FROM numbers;
