@@ -1,0 +1,12 @@
+EXPLAIN QUERY PLAN
+SELECT *
+FROM employees_demo
+WHERE department = 'CSE';
+
+CREATE INDEX idx_demo_department
+ON employees_demo(department);
+
+EXPLAIN QUERY PLAN
+SELECT *
+FROM employees_demo
+WHERE department = 'CSE';
